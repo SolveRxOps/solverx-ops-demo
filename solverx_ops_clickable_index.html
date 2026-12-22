@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SolveRx Ops | Pharmacy Operations Demo</title>
+<style>
+:root{--navy:#071b2c;--navy2:#0d2a3e;--teal:#0e817c;--green:#19a879;--mint:#e8f7f2;--ink:#172b3a;--muted:#71818c;--line:#e5edf0;--bg:#f5f8fa;--white:#fff;--amber:#b7791f;--amberbg:#fff6e5;--blue:#316caa;--bluebg:#edf5ff;--red:#b94b52;--redbg:#fff0f0;--shadow:0 12px 34px rgba(7,27,44,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.topbar{height:72px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1240px)/2));position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #06152222}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#13a987,#5dd5b2);display:grid;place-items:center;color:#062b34;font-weight:900;font-size:19px}.brandname{font-size:18px;font-weight:750;letter-spacing:-.5px}.brandname span{color:#58d4b1}.tag{font-size:9px;letter-spacing:2px;color:#a9c0cb;font-weight:700;margin-top:1px}.topright{display:flex;align-items:center;gap:12px}.demo-pill{font-size:11px;border:1px solid #426071;color:#c5d6dc;border-radius:30px;padding:6px 10px;letter-spacing:.7px}.avatar{width:34px;height:34px;border-radius:50%;background:#d8eee8;color:#0b665e;display:grid;place-items:center;font-weight:800}
+.shell{max-width:1240px;margin:auto;padding:26px 22px 50px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:4px 0 22px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--teal);font-weight:800;text-transform:uppercase}.welcome h1{font-size:27px;letter-spacing:-.8px;margin:5px 0 3px;color:var(--navy)}.welcome p{margin:0;color:var(--muted)}.date{font-size:12px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;gap:6px;padding:6px;background:#eaf0f3;border-radius:13px;width:max-content;margin-bottom:22px;max-width:100%;overflow:auto}.nav button{border:0;background:transparent;padding:10px 15px;border-radius:9px;color:#5e707c;font-weight:650;white-space:nowrap}.nav button.active{background:white;color:var(--navy);box-shadow:0 2px 7px #102c4010}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.stat,.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #0a2c3d05}.stat{padding:17px 18px}.stathead{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}.staticon{width:30px;height:30px;border-radius:9px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:15px}.statnum{font-size:28px;letter-spacing:-1px;font-weight:780;color:var(--navy);margin:8px 0 0}.statnote{font-size:11px;color:#8a989f;margin-top:1px}
+.card{padding:19px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.card h2,.card h3{margin:0;color:var(--navy);letter-spacing:-.3px}.card h2{font-size:16px}.card h3{font-size:14px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;font-size:12px;transition:.15s}.primary{background:var(--teal);color:white}.primary:hover{background:#096e69}.secondary{background:#eef5f5;color:#176c68}.ghost{background:white;border:1px solid var(--line);color:#4e626e}.small{padding:7px 10px;font-size:11px}.layout2{grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr)}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{width:100%;border:1px solid #dce6ea;border-radius:9px;background:#fff;padding:11px 12px;color:var(--ink);outline:none}.field:focus{border-color:#49a99a;box-shadow:0 0 0 3px #19a87918}.search{max-width:240px}.select{width:auto;min-width:145px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#80909a;font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:750;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #edf1f3;font-size:12px}tbody tr:last-child td{border-bottom:0}.patient{font-weight:700;color:#203847}.muted{color:var(--muted);font-size:11px}.status{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:750}.pending{background:var(--amberbg);color:var(--amber)}.progress{background:var(--bluebg);color:var(--blue)}.awaiting{background:#f2edff;color:#7551a5}.complete{background:var(--mint);color:#16805f}.task{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf1f3}.task:last-child{border-bottom:0}.taskdot{width:8px;height:8px;border-radius:50%;background:#e5a63d;margin-top:6px;flex-shrink:0}.task strong{display:block;font-size:12px}.task small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.task .btn{margin-left:auto;align-self:center}
+.heroportal{background:linear-gradient(120deg,#09253a,#0c4a52);border-radius:20px;padding:30px;color:white;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;margin-bottom:18px;overflow:hidden;position:relative}.heroportal:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff19;border-radius:50%;right:8%;top:-125px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}.heroportal h2{font-size:25px;line-height:1.18;letter-spacing:-.7px;margin:8px 0}.heroportal p{color:#c1d4da;max-width:430px;margin:0 0 18px}.heroportal .eyebrow{color:#6fe0bd}.heroart{justify-self:center;width:170px;height:170px;border-radius:48px;background:linear-gradient(145deg,#dff9ef,#8bd9c2);display:grid;place-items:center;color:#0b625a;font-size:64px;transform:rotate(7deg);box-shadow:0 20px 40px #03141e55;z-index:1}.portalgrid{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgroup label{display:block;font-size:11px;font-weight:700;color:#536873;margin-bottom:6px}.formgroup.full{grid-column:1/-1}.hint{font-size:10px;color:#8b999f;margin-top:5px}.success{display:none;padding:14px;border-radius:12px;background:var(--mint);color:#126b55;margin-top:14px;font-size:12px}.success.show{display:block}.steps{display:flex;gap:8px;margin:12px 0 18px}.step{flex:1;background:#f2f6f7;border-radius:9px;padding:10px}.step b{display:block;font-size:11px;color:#244251}.step span{font-size:10px;color:var(--muted)}.check{width:17px;height:17px;border:1px solid #c9d6da;border-radius:5px;background:#fff;display:inline-grid;place-items:center;color:white;font-size:11px}.check.done{background:var(--green);border-color:var(--green)}
+.tasklist{display:grid;gap:0}.taskrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid #edf1f3}.taskrow:last-child{border-bottom:0}.tasktitle{font-weight:700;font-size:12px}.taskmeta{font-size:11px;color:var(--muted);margin-top:4px}.reportgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.barrow{display:grid;grid-template-columns:120px 1fr 32px;gap:10px;align-items:center;margin:14px 0;font-size:11px;color:#5e707c}.bar{height:8px;border-radius:20px;background:#edf2f4;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#0c817b,#3bc39a);border-radius:20px}.notice{border:1px solid #d9eae6;background:#f3fbf8;padding:13px 15px;border-radius:12px;color:#42645e;font-size:11px;margin-top:16px}.foot{text-align:center;color:#91a0a7;font-size:10px;padding:24px 0 0}.toast{position:fixed;bottom:22px;right:22px;background:#09283a;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}.empty{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.layout2,.portalgrid,.heroportal{grid-template-columns:1fr}.heroart{display:none}.date{display:none}}
+@media(max-width:560px){.topbar{padding:0 15px;height:64px}.demo-pill{display:none}.shell{padding:20px 14px 35px}.welcome h1{font-size:23px}.nav{width:100%}.nav button{padding:9px 11px;font-size:11px}.stats{gap:9px}.stat{padding:13px}.statnum{font-size:24px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.formgroup.full{grid-column:auto}.heroportal{padding:22px}.heroportal h2{font-size:22px}.reportgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="mark">Rx</div><div><div class="brandname">Solve<span>Rx</span> Ops</div><div class="tag">RX OPERATIONS SIMPLIFIED</div></div></div>
+  <div class="topright"><span class="demo-pill">INTERACTIVE DEMO · FICTIONAL DATA</span><div class="avatar">S</div></div>
+</header>
+<main class="shell">
+  <div class="welcome"><div><div class="eyebrow">PHARMACY WORKSPACE</div><h1 id="pageTitle">Good morning, Sarah</h1><p id="pageSubtitle">Here’s what’s happening across your refill workflow today.</p></div><div class="date">DEMO WORKSPACE &nbsp;·&nbsp; <span id="today"></span></div></div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="dashboard">Overview</button><button data-page="patient">Patient refill portal</button><button data-page="support">Support desk</button><button data-page="reports">Reports</button>
+  </nav>
+  <section class="panel active" id="dashboard">
+    <div class="grid stats">
+      <div class="stat"><div class="stathead">Total requests <span class="staticon">▤</span></div><div class="statnum" id="totalCount">12</div><div class="statnote">Requests in this demo</div></div>
+      <div class="stat"><div class="stathead">Pending review <span class="staticon">◷</span></div><div class="statnum" id="pendingCount">4</div><div class="statnote">Ready for pharmacy review</div></div>
+      <div class="stat"><div class="stathead">In progress <span class="staticon">↗</span></div><div class="statnum" id="progressCount">3</div><div class="statnote">Being coordinated</div></div>
+      <div class="stat"><div class="stathead">Completed <span class="staticon">✓</span></div><div class="statnum" id="completeCount">5</div><div class="statnote">Marked complete in demo</div></div>
+    </div>
+    <div class="grid layout2">
+      <div class="card">
+        <div class="cardhead"><div><h2>Prescription refill queue</h2><div class="sub">Review incoming requests and update their workflow status.</div></div><button class="btn primary small" onclick="go('patient')">＋ New request</button></div>
+        <div class="toolbar" style="margin-bottom:12px"><input class="field search" id="search" placeholder="Search patient or medication…" oninput="renderQueue()"><select class="field select" id="filter" onchange="renderQueue()"><option value="all">All statuses</option><option>Pending review</option><option>In progress</option><option>Awaiting prescriber</option><option>Completed</option></select></div>
+        <div class="tablewrap"><table><thead><tr><th>Patient</th><th>Prescription</th><th>Received</th><th>Status</th><th>Update</th></tr></thead><tbody id="queueBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><div><h2>Today's priorities</h2><div class="sub">A quick view of items needing attention.</div></div><span class="status pending">3 open</span></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Prescriber response needed</strong><small>Jordan Lee · Renewal request · Demo task</small></div></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Patient follow-up</strong><small>Olivia Martin · Confirm preferred pickup · Demo task</small></div></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Review new refill request</strong><small>New submissions appear in the queue · Demo task</small></div></div>
+        <button class="btn secondary small" style="margin-top:12px" onclick="go('support')">Open support desk →</button>
+      </div>
+    </div>
+    <div class="notice">Demo only. All names, prescriptions and workflow records are fictional. This prototype is not connected to a pharmacy management system and must not be used for real patient information or prescription processing.</div>
+  </section>
+  <section class="panel" id="patient">
+    <div class="heroportal"><div><div class="eyebrow">A simpler way to request a refill</div><h2>Your pharmacy, just a little easier to reach.</h2><p>Submit a refill request online at a time that works for you. Your pharmacy team will review the request and follow up if more information is needed.</p><button class="btn" style="background:#d9f8eb;color:#07594f" onclick="document.getElementById('refillForm').scrollIntoView({behavior:'smooth'})">Request a refill ↓</button></div><div class="heroart">Rx</div></div>
+    <div class="grid portalgrid">
+      <div class="card">
+        <div class="cardhead"><div><h2>Prescription refill request</h2><div class="sub">Complete the sample form below to see the demo workflow.</div></div><span class="status complete">Secure-style preview</span></div>
+        <form id="refillForm">
+          <div class="formgrid">
+            <div class="formgroup"><label for="pname">Patient full name *</label><input class="field" id="pname" required placeholder="e.g. Taylor Morgan"></div>
+            <div class="formgroup"><label for="dob">Date of birth *</label><input class="field" id="dob" type="date" required></div>
+            <div class="formgroup"><label for="phone">Phone number *</label><input class="field" id="phone" required placeholder="(555) 010-1234"></div>
+            <div class="formgroup"><label for="rx">Prescription number *</label><input class="field" id="rx" required placeholder="RX-10482"></div>
+            <div class="formgroup full"><label for="med">Medication name *</label><input class="field" id="med" required placeholder="Enter medication name"></div>
+            <div class="formgroup full"><label for="notes">Additional note (optional)</label><textarea class="field" id="notes" rows="3" placeholder="Anything you'd like the pharmacy team to know?"></textarea></div>
+          </div>
+          <div class="hint">For demonstration only. Do not enter real patient or prescription information.</div>
+          <button class="btn primary" type="submit" style="width:100%;margin-top:16px">Submit demo request →</button>
+          <div class="success" id="successMsg">✓ Your sample request has been added to the pharmacy dashboard. Switch to Overview to see it in the queue.</div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>What happens next?</h2><div class="sub">A simple, familiar process for patients.</div>
+        <div class="steps"><div class="step"><b>01 · Submit</b><span>Send your request</span></div><div class="step"><b>02 · Review</b><span>Pharmacy checks it</span></div><div class="step"><b>03 · Follow up</b><span>Team shares updates</span></div></div>
+        <div style="padding:8px 0 14px"><div class="row"><span class="check done">✓</span><b style="font-size:12px">Request received</b></div><div class="muted" style="padding-left:27px;margin-top:3px">Your request enters the pharmacy's review queue.</div></div>
+        <div style="padding:8px 0 14px"><div class="row"><span class="check">2</span><b style="font-size:12px">Pharmacy review</b></div><div class="muted" style="padding-left:27px;margin-top:3px">A pharmacy team member reviews the request.</div></div>
+        <div style="padding:8px 0 14px"><div class="row"><span class="check">3</span><b style="font-size:12px">Next-step update</b></div><div class="muted" style="padding-left:27px;margin-top:3px">The pharmacy contacts you if anything else is needed.</div></div>
+        <div class="notice">This is a sample patient-facing experience. It does not transmit a real prescription or contact a pharmacy.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="support">
+    <div class="grid layout2">
+      <div class="card">
+        <div class="cardhead"><div><h2>SolveRx Ops support desk</h2><div class="sub">Coordinate administrative follow-ups and keep next steps visible.</div></div><button class="btn primary small" onclick="addTask()">＋ Add task</button></div>
+        <div class="tasklist" id="taskList"></div>
+      </div>
+      <div class="card">
+        <h2>Workflow snapshot</h2><div class="sub">A quick look at the work being coordinated.</div>
+        <div style="margin-top:19px"><div class="row between"><span class="muted">Refill requests</span><b id="supportTotal">12</b></div><div class="bar" style="margin-top:7px"><span id="supportBar" style="width:65%"></span></div></div>
+        <div style="margin-top:20px"><div class="row between"><span class="muted">Open support tasks</span><b id="openTasks">3</b></div><div class="bar" style="margin-top:7px"><span id="taskBar" style="width:45%"></span></div></div>
+        <div class="notice">The pharmacy retains responsibility for clinical decisions, prescription authorization and final review. This demo illustrates administrative coordination only.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="reports">
+    <div class="card" style="margin-bottom:16px"><div class="cardhead"><div><h2>Workflow activity</h2><div class="sub">A sample operational snapshot. Counts update as you interact with the demo.</div></div><span class="status complete">Live demo counts</span></div>
+      <div class="grid stats" style="margin-bottom:0">
+        <div class="stat"><div class="stathead">Requests received</div><div class="statnum" id="rTotal">12</div></div>
+        <div class="stat"><div class="stathead">Pending review</div><div class="statnum" id="rPending">4</div></div>
+        <div class="stat"><div class="stathead">Awaiting prescriber</div><div class="statnum" id="rAwait">0</div></div>
+        <div class="stat"><div class="stathead">Completed</div><div class="statnum" id="rComplete">5</div></div>
+      </div>
+    </div>
+    <div class="grid reportgrid">
+      <div class="card"><h2>Requests by status</h2><div class="sub">Current queue distribution</div><div id="bars"></div></div>
+      <div class="card"><h2>What this can help organize</h2><div class="sub">Illustrative areas of administrative support</div>
+        <div class="task"><span class="taskdot"></span><div><strong>Refill request intake</strong><small>Collect and organize incoming requests.</small></div></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Queue tracking</strong><small>Keep pending items and next steps visible.</small></div></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Follow-up coordination</strong><small>Track patient and prescriber-office follow-ups.</small></div></div>
+        <div class="task"><span class="taskdot"></span><div><strong>Workflow reporting</strong><small>Summarize activity for pharmacy review.</small></div></div>
+      </div>
+    </div>
+    <div class="notice">Illustrative demo metrics only. No actual pharmacy performance, turnaround time, patient outcomes or service results are represented.</div>
+  </section>
+  <div class="foot">© SolveRx Ops · RX OPERATIONS SIMPLIFIED · INTERACTIVE CONCEPT DEMO</div>
+</main>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const requests=[
+{id:1,name:"Olivia Martin",rx:"RX-10482",med:"Atorvastatin 20 mg",date:"Today, 9:12 AM",status:"Pending review"},
+{id:2,name:"Jordan Lee",rx:"RX-10477",med:"Lisinopril 10 mg",date:"Today, 8:48 AM",status:"Awaiting prescriber"},
+{id:3,name:"Mia Thompson",rx:"RX-10469",med:"Metformin 500 mg",date:"Today, 8:21 AM",status:"In progress"},
+{id:4,name:"Ethan Brooks",rx:"RX-10455",med:"Amlodipine 5 mg",date:"Yesterday",status:"Completed"},
+{id:5,name:"Ava Williams",rx:"RX-10442",med:"Omeprazole 20 mg",date:"Yesterday",status:"Pending review"},
+{id:6,name:"Noah Davis",rx:"RX-10438",med:"Losartan 50 mg",date:"Yesterday",status:"In progress"},
+{id:7,name:"Isabella Garcia",rx:"RX-10421",med:"Sertraline 50 mg",date:"Yesterday",status:"Completed"},
+{id:8,name:"Lucas Wilson",rx:"RX-10408",med:"Montelukast 10 mg",date:"Mon",status:"Pending review"},
+{id:9,name:"Amelia Clark",rx:"RX-10397",med:"Pantoprazole 40 mg",date:"Mon",status:"Completed"},
+{id:10,name:"James Hall",rx:"RX-10386",med:"Rosuvastatin 10 mg",date:"Mon",status:"In progress"},
+{id:11,name:"Harper Young",rx:"RX-10372",med:"Levothyroxine 50 mcg",date:"Mon",status:"Completed"},
+{id:12,name:"Benjamin King",rx:"RX-10361",med:"Fluticasone nasal spray",date:"Mon",status:"Pending review"}
+];
+let tasks=[
+{id:1,title:"Request renewal response",person:"Jordan Lee · RX-10477",detail:"Prescriber-office follow-up · Sample task",done:false},
+{id:2,title:"Confirm patient pickup preference",person:"Olivia Martin · RX-10482",detail:"Patient follow-up · Sample task",done:false},
+{id:3,title:"Review new refill submission",person:"Mia Thompson · RX-10469",detail:"Queue coordination · Sample task",done:false},
+{id:4,title:"Update request status",person:"Ethan Brooks · RX-10455",detail:"Completed · Sample task",done:true}
+];
+const statusClass=s=>s==="Pending review"?"pending":s==="In progress"?"progress":s==="Awaiting prescriber"?"awaiting":"complete";
+function counts(){return {"Pending review":requests.filter(x=>x.status==="Pending review").length,"In progress":requests.filter(x=>x.status==="In progress").length,"Awaiting prescriber":requests.filter(x=>x.status==="Awaiting prescriber").length,"Completed":requests.filter(x=>x.status==="Completed").length}}
+function renderQueue(){let q=(document.getElementById("search")?.value||"").toLowerCase(),f=document.getElementById("filter")?.value||"all";let rows=requests.filter(x=>(f==="all"||x.status===f)&&(x.name+" "+x.med+" "+x.rx).toLowerCase().includes(q));document.getElementById("queueBody").innerHTML=rows.length?rows.map(x=>`<tr><td><div class="patient">${esc(x.name)}</div><div class="muted">Patient ID · ${1000+x.id}</div></td><td><div>${esc(x.med)}</div><div class="muted">${esc(x.rx)}</div></td><td>${x.date}</td><td><span class="status ${statusClass(x.status)}">${x.status}</span></td><td><select class="field" style="padding:6px 7px;font-size:10px;min-width:125px" onchange="changeStatus(${x.id},this.value)">${["Pending review","In progress","Awaiting prescriber","Completed"].map(s=>`<option ${s===x.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join(""):`<tr><td colspan="5" class="empty">No matching requests found.</td></tr>`}
+function renderTasks(){document.getElementById("taskList").innerHTML=tasks.map(t=>`<div class="taskrow"><div><div class="row"><span class="check ${t.done?"done":""}">${t.done?"✓":""}</span><span class="tasktitle" style="${t.done?"text-decoration:line-through;color:#89979e":""}">${esc(t.title)}</span></div><div class="taskmeta">${esc(t.person)}<br>${esc(t.detail)}</div></div><button class="btn ${t.done?"ghost":"secondary"} small" onclick="toggleTask(${t.id})">${t.done?"Reopen":"Mark done"}</button></div>`).join("")}
+function render(){let c=counts(),total=requests.length;document.getElementById("totalCount").textContent=total;document.getElementById("pendingCount").textContent=c["Pending review"];document.getElementById("progressCount").textContent=c["In progress"];document.getElementById("completeCount").textContent=c["Completed"];document.getElementById("supportTotal").textContent=total;document.getElementById("openTasks").textContent=tasks.filter(t=>!t.done).length;document.getElementById("supportBar").style.width=Math.min(100,total*5)+"%";document.getElementById("taskBar").style.width=Math.max(8,tasks.filter(t=>!t.done).length/Math.max(1,tasks.length)*100)+"%";document.getElementById("rTotal").textContent=total;document.getElementById("rPending").textContent=c["Pending review"];document.getElementById("rAwait").textContent=c["Awaiting prescriber"];document.getElementById("rComplete").textContent=c["Completed"];document.getElementById("bars").innerHTML=Object.entries(c).map(([k,v])=>`<div class="barrow"><span>${k}</span><div class="bar"><span style="width:${total?v/total*100:0}%"></span></div><b>${v}</b></div>`).join("");renderQueue();renderTasks()}
+function changeStatus(id,s){let x=requests.find(x=>x.id===id);if(x){x.status=s;render();toast("Request status updated.")}}
+function toggleTask(id){let t=tasks.find(t=>t.id===id);t.done=!t.done;render();toast(t.done?"Task marked complete.":"Task reopened.")}
+function addTask(){let title=prompt("Enter a short task name for this demo:");if(title&&title.trim()){tasks.unshift({id:Date.now(),title:title.trim(),person:"General workflow · Demo task",detail:"Added during this demonstration",done:false});render();toast("New sample task added.")}}
+function go(page){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));let labels={dashboard:["Good morning, Sarah","Here’s what’s happening across your refill workflow today."],patient:["Patient refill portal","A pharmacy-branded digital experience for everyday refill requests."],support:["Support desk","Keep administrative follow-ups and next steps organized."],reports:["Workflow reports","A clear snapshot of incoming requests and ongoing coordination."]};document.getElementById("pageTitle").textContent=labels[page][0];document.getElementById("pageSubtitle").textContent=labels[page][1];window.scrollTo({top:0,behavior:"smooth"});render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.getElementById("refillForm").addEventListener("submit",e=>{e.preventDefault();let name=document.getElementById("pname").value.trim(),rx=document.getElementById("rx").value.trim(),med=document.getElementById("med").value.trim();requests.unshift({id:Date.now(),name,rx,med,date:"Just now",status:"Pending review"});document.getElementById("successMsg").classList.add("show");e.target.reset();render();toast("Sample refill request added to the queue.")});
+function toast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});render();
+</script>
+</body></html>
